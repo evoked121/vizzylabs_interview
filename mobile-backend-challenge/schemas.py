@@ -1,5 +1,4 @@
 from pydantic import BaseModel, Field
-from typing import List, Optional
 from datetime import datetime
 
 
@@ -17,14 +16,23 @@ class CreatorResponse(BaseModel):
         from_attributes = True
 
 
-# Note: These are placeholder schemas that could be implemented
-# if different response shapes are needed for different use cases
-
 class CreatorFeedResponse(BaseModel):
-    """Could be used for optimized feed responses"""
-    pass
+    """Lean creator payload used by mobile feed list screens."""
+    id: int
+    username: str
+    display_name: str
+    follower_count: int
 
 
 class VideoAnalyticsResponse(BaseModel):
-    """Could be used for video analytics endpoint"""
-    pass
+    """Top-performing video stats for creator analytics views."""
+    id: int
+    title: str
+    view_count: int
+    like_count: int
+    comment_count: int
+    engagement_rate: float = Field(
+        ...,
+        description="(likes + comments) / views, rounded to 4 decimals",
+        ge=0,
+    )

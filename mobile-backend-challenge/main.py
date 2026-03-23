@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from fastapi.middleware.gzip import GZipMiddleware
 from database import Base, engine
 from routes import creators, analytics
 from seed_data import seed_database
@@ -14,6 +15,9 @@ app = FastAPI(
     description="Backend API for creator discovery and analytics mobile app",
     version="1.0.0"
 )
+
+# Compress JSON responses to improve mobile network performance.
+app.add_middleware(GZipMiddleware, minimum_size=500)
 
 # Include routers
 app.include_router(creators.router)
